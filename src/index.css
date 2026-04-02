@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: #1a1a2e;
+    background: #ffffff;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+@layer components {
+  /* Topbar */
+  .topbar-link {
+    @apply text-[#1577bd] font-semibold text-sm no-underline hover:opacity-80 transition-opacity;
+  }
+
+  /* Navbar */
+  .nav-link-custom {
+    @apply text-[#1577bd] font-medium text-sm px-3 py-2 rounded-md hover:bg-gray-100 transition-colors;
+  }
+
+  /* Hero buttons */
+  .btn-primary-custom {
+    @apply bg-[#5bbfc1] text-white border-none rounded-full px-6 py-2.5 font-medium text-sm hover:bg-[#4aaeb0] transition-colors;
+  }
+  .btn-outline-custom {
+    @apply border border-[#2f3e5c] text-[#2f3e5c] rounded-full px-6 py-2.5 font-medium text-sm bg-[#f5f9ff] hover:bg-[#eaf2ff] transition-colors;
+  }
+
+  /* Approach tabs */
+  .approach-tab {
+    @apply w-full bg-white border border-[#0e165d] rounded-full px-5 py-2.5 text-[#0e165d] font-medium text-base cursor-pointer transition-all hover:bg-[#f0f4ff];
+  }
+  .approach-tab.active {
+    @apply bg-[#1577bd] text-white border-[#1577bd];
+  }
+
+  /* Filter tabs */
+  .filter-tab {
+    @apply bg-white border border-[#0e165d] rounded-full px-8 py-2.5 text-[#0e165d] font-semibold text-base cursor-pointer transition-all hover:bg-[#f0f4ff];
+  }
+  .filter-tab.active {
+    @apply bg-[#00b5ca] text-white border-[#00b5ca];
+  }
+
+  /* News card */
+  .news-card {
+    @apply rounded-2xl overflow-hidden bg-[#edf3f9] transition-transform duration-300 hover:-translate-y-1 flex flex-col h-full;
+  }
+
+  /* Supporter logo */
+  .supporter-logo {
+    @apply max-h-[80px] object-contain grayscale hover:grayscale-0 hover:scale-105 transition-all duration-300;
+  }
+}
+
+/* Brush / highlight image */
+.headline-wrap {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+  font-weight: 800;
+  color: #133c7a;
+}
+.brush-img {
+  position: absolute;
+  left: -10px;
+  bottom: 5px;
+  width: 110%;
+  height: 50px;
+  z-index: -1;
+}
+
+/* Hero image positioning */
+.hero-img-wrap {
+  position: relative;
+}
+
+/* Impact section */
+.impact-section {
+  background: url('/statics/crowd2.jpeg') center/cover no-repeat;
+  min-height: 600px;
+  position: relative;
+}
+.impact-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 20, 40, 0.55);
+  z-index: 1;
+}
+.impact-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+}
+
+/* Digit person image */
+.digit-person {
+  position: absolute;
+  right: -40px;
+  top: -200px;
+  height: 600px;
+  width: auto;
+  z-index: 1;
+}
+
+/* Subscribe form */
+.subscribe-form {
+  display: flex;
+  align-items: center;
+  background: #e6edf5;
+  border-radius: 30px;
+  overflow: hidden;
+  max-width: 360px;
+}
+.subscribe-input {
+  border: none;
+  padding: 14px 16px;
+  font-size: 0.88rem;
+  background: white;
+  outline: none;
+  flex: 1;
+  font-family: 'DM Sans', sans-serif;
+}
+.subscribe-btn {
+  background: #f26522;
+  border: none;
+  width: 55px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0 30px 30px 0;
+  cursor: pointer;
+}
+.subscribe-btn:hover {
+  background: #d4541a;
+}
+
+/* News chips */
+.news-chip {
+  background: #ffffff;
+  border: 1px solid #e0e6ef;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  color: #0e165d;
+}
+
+/* Approach card */
+.approach-card {
+  border-radius: 22px;
+  padding: 24px;
+  height: 380px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Loading skeleton */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+/* Reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Mobile nav */
+@media (max-width: 768px) {
+  .digit-person {
+    position: static;
+    height: auto;
+    max-width: 260px;
+    margin: 0 auto;
+  }
+  .hero-img-wrap {
+    left: 0 !important;
+    width: 100% !important;
+  }
+}
