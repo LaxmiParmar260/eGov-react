@@ -100,15 +100,16 @@ export default function Navbar() {
         <div className="lg:hidden bg-white border-t border-gray-100 px-4 py-4">
           {navItems.map((item) => (
             <a
-              key={item}
+              key={item.label}   // ✅ correct key
               href="#"
               className="flex items-center justify-between py-3 border-b border-gray-100 text-black font-medium text-sm"
               onClick={() => setMobileOpen(false)}
             >
-              {item}
-              <i className="bi bi-chevron-right text-xs text-[#1577bd] bg-black " />
+              {item.label}   {/* ✅ only string render */}
+              <i className="bi bi-chevron-right text-xs text-[#1577bd]" />
             </a>
           ))}
+
           <a
             href="#"
             className="flex items-center gap-2 py-3 text-[#1577bd] font-medium text-sm"

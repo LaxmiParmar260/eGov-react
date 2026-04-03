@@ -19,12 +19,12 @@ export default function TopBar() {
             ENG
             <i className="bi bi-chevron-down text-xs" />
           </button>
-          {langOpen && (
-            <div className="absolute right-0 top-full mt-1 bg-white shadow-lg rounded-lg py-1 z-50 min-w-[100px]">
+          {/* {langOpen && (
+            <div className="absolute right-0 top-full mt-1 bg-white shadow-lg rounded-lg py-1 z-999 min-w-[100px]">
               <a href="#" className="block px-4 py-2 text-sm text-[#1577bd] hover:bg-[#e6f4ff]">ENG</a>
               <a href="#" className="block px-4 py-2 text-sm text-[#1577bd] hover:bg-[#e6f4ff]">हिंदी</a>
             </div>
-          )}
+          )} */}
         </div>
       </div>
     </div>
